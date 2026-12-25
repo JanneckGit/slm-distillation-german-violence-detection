@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper (preferred-citation) and the GermEval 2025 corpus (references)."
+type: software
+title: "What Does Knowledge Distillation Transfer? Code, data and results"
+version: "1.0.0"
+authors:
+  - family-names: "Röckelein"
+    given-names: "Janneck"
+    affiliation: "Baden-Württemberg Cooperative State University Mannheim"
+  - family-names: "Kiskemper"
+    given-names: "Marius"
+    affiliation: "IU International University of Applied Sciences"
+license: GPL-3.0-only
+repository-code: "https://github.com/JanneckGit/slm-distillation-german-violence-detection"
+abstract: >-
+  Code, training annotations, and the answers and scores of all 40 systems for distilling
+  GPT-4.1 into three small language models (Qwen 2.5 1.5B/7B, Phi-4-Mini 3.8B). The task is
+  joint 15-field JSON extraction and violence detection on German social-media comments
+  (GermEval 2025). The comments are not included. A script adds them from the official corpus.
+keywords:
+  - knowledge distillation
+  - small language models
+  - information extraction
+  - violence detection
+  - German
+  - GermEval 2025
+  - OSFT
+preferred-citation:
+  type: article
+  status: preprint
+  title: "What Does Knowledge Distillation Transfer? Small Language Models for Information Extraction and Violence Detection on German Social-Media Comments"
+  authors:
+    - family-names: "Röckelein"
+      given-names: "Janneck"
+      affiliation: "Baden-Württemberg Cooperative State University Mannheim"
+    - family-names: "Kiskemper"
+      given-names: "Marius"
+      affiliation: "IU International University of Applied Sciences"
+  year: 2026
+references:
+  - type: conference-paper
+    title: "Overview of the GermEval 2025 Shared Task on Harmful Content Detection"
+    authors:
+      - family-names: "Felser"
+        given-names: "Jenny"
+      - family-names: "Spranger"
+        given-names: "Michael"
+      - family-names: "Siegel"
+        given-names: "Melanie"
+    year: 2025
+    collection-title: "Proceedings of the 21st Conference on Natural Language Processing (KONVENS 2025): Workshops"
+    start: 306
+    end: 319
+    url: "https://aclanthology.org/2025.konvens-2.24/"

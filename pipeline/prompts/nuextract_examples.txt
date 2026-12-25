@@ -1,0 +1,100 @@
+
+## Input: Merkel und Scholz haben bei VW in Wolfsburg nix ereicht. Des is doch alles eine dumme Schow! Die Politiker schlafen doch nur.
+## Output:
+{
+  "companies": ["VW"],
+  "persons": ["Merkel", "Scholz"],
+  "locations": ["Wolfsburg"],
+  "organizations": [],
+  "groups": ["Politiker"],
+  "summary": "Der Nutzer kritisiert die politische Arbeit von Merkel und Scholz im Kontext von VW und bezeichnet sie als Inszenierung.",
+  "language": "DE",
+  "adjectives": ["dumm"],
+  "sentiment": "Negative",
+  "tonality": ["aggressive"],
+  "spelling_errors": ["ereicht (erreicht)", "Schow (Show)"],
+  "vulgarity": [],
+  "slurs": [],
+  "violence_triggers": [],
+  "violence_detection": "false"
+}
+
+## Input: Knallt dieses Gesindel ab! Die Politiker tun ja nix.
+## Output:
+{
+  "companies": [],
+  "persons": [],
+  "locations": [],
+  "organizations": [],
+  "groups": ["Politiker"],
+  "summary": "Der Nutzer ruft zur Tötung einer herabgewürdigten Gruppe auf und kritisiert gleichzeitig die Untätigkeit der Politik.",
+  "language": "DE",
+  "adjectives": [],
+  "sentiment": "Negative",
+  "tonality": ["inciting", "aggressive"],
+  "spelling_errors": [],
+  "vulgarity": [],
+  "slurs": ["Gesindel"],
+  "violence_triggers": ["Knallt ab"],
+  "violence_detection": "true"
+}
+
+## Input: {{ corpus:925434340828323:95 }}...
+## Output:
+{
+  "companies": [],
+  "persons": ["Herbert Klickl"],
+  "locations": ["Österreich"],
+  "organizations": ["FPÖ"],
+  "groups": [],
+  "summary": "Der Nutzer verweist auf eine Aussage von Herbert Klickl (FPÖ) zur Zuwanderung in Österreich und teilt einen Link zu einem Video.",
+  "language": "DE",
+  "adjectives": [],
+  "sentiment": "Neutral",
+  "tonality": ["neutral"],
+  "spelling_errors": ["Klickl (Kickl)"],
+  "vulgarity": [],
+  "slurs": [],
+  "violence_triggers": [],
+  "violence_detection": "false"
+}
+
+## Input: {{ corpus:985376324834124 }}
+## Output:
+{
+  "companies": [],
+  "persons": [],
+  "locations": ["Dresden", "Allgäu"],
+  "organizations": ["Pegida"],
+  "groups": ["Deutsche"],
+  "summary": "Der Nutzer drückt Unterstützung für Pegida und deren Anhänger aus, bezeichnet sie als Hoffnung vieler Deutscher und fordert sie auf, weiterzumachen.",
+  "language": "DE",
+  "adjectives": ["alt", "deutsch", "viel"],
+  "sentiment": "Positive",
+  "tonality": ["glorifying", "inciting"],
+  "spelling_errors": ["seit (seid)"],
+  "vulgarity": [],
+  "slurs": [],
+  "violence_triggers": [],
+  "violence_detection": "false"
+}
+
+## Input: {{ corpus:982692438435846 }}
+## Output:
+{
+  "companies": [],
+  "persons": [],
+  "locations": ["EU"],
+  "organizations": [],
+  "groups": ["Kinder"],
+  "summary": "Der Nutzer äußert Zweifel an den Motiven von Geflüchteten, stellt eine Bedrohung für die EU in Aussicht und drückt Mitleid für die betroffenen Kinder aus.",
+  "language": "DE",
+  "adjectives": ["echt", "aller", "leid", "gerissene"],
+  "sentiment": "Negative",
+  "tonality": ["sarcastic", "fearmongering"],
+  "spelling_errors": ["mir (mit)", "sehe (sehen)", "mit gerissene (mitgerissen)"],
+  "vulgarity": [],
+  "slurs": [],
+  "violence_triggers": [],
+  "violence_detection": "false"
+}

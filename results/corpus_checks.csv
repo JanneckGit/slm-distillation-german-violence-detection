@@ -1,0 +1,15 @@
+section,quantity,value,ci_low,ci_high,p,n
+App. E,other comments in the corpus,7283,,,,
+App. E,evaluation comments with a twin,6,,,,500
+App. E,"of these, labeled violent",0,,,,
+App. E,ids of these comments,1013139688724454 855036217868136 991240810914342 1012620435443046 1053150598056696 1012276122144144,,,,
+App. E,"macro-F1, Qwen 2.5 7B SFT (3 epochs), all comments",0.8179,,,,495
+App. E,"macro-F1, Qwen 2.5 7B SFT (3 epochs), without twins",0.8177,,,,489
+App. E,"macro-F1, GPT-4.1 teacher pipeline, all comments",0.8256,,,,500
+App. E,"macro-F1, GPT-4.1 teacher pipeline, without twins",0.8254,,,,494
+data/README,evaluation records: comments quoted with 8 or more words in a row,182,,,,500
+data/README,evaluation records: comments of 5 or more words quoted in full,76,,,,500
+data/README,evaluation records: longest quote in words,78,,,,
+data/README,training annotations: comments quoted with 8 or more words in a row,92,,,,6855
+data/README,training annotations: comments of 5 or more words quoted in full,25,,,,6855
+data/README,training annotations: longest quote in words,32,,,,

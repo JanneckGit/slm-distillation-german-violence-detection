@@ -1,0 +1,85 @@
+- role: system
+  content: Du bist ein Senior Social Media Analyst. Du analysierst Kommentare auf ihren Kerninhalt, ihre Stimmung und ihre Tonalität.
+- role: user
+  content: |-
+    Analysiere den Inhalt und die Intention des folgenden Kommentars.
+
+    ### IDENTIFY AND CATEGORIZE CONTENT INTO:
+    1. "summary": Fasse die Kernaussage in einem objektiven Sätzen zusammen.
+    2. "language": Der ISO 639-1 Code der Sprache (z.B. "DE" für Deutsch, "EN").
+    3. "sentiment": Die allgemeine Stimmung des Kommentars. Wähle EINEN der folgenden drei Werte: "Positive", "Neutral", "Negative".
+    4. "tonality": Eine Liste von zutreffenden Attributen aus dieser Auswahl:
+       - "aggressive": Wütend, feindselig, drohend.
+       - "sarcastic": Ironisch, zynisch, spöttisch.
+       - "inciting": Aufstachelnd, hetzerisch, zu Taten aufrufend.
+       - "glorifying": Gewalt oder Täter verherrlichend/lobend.
+       - "fearmongering": Angst schürend, Panikmache.
+       - "neutral": Sachlich oder rein emotional ohne Aggression.
+    5. "adjectives": Liste aller verwendeten Adjektive (z.B. "dumm", "schön", "schnell"). Ignoriere simple Füllwörter, fokussiere dich auf beschreibende Wörter.
+
+    ### RULES:
+    - Die Summary muss neutral formuliert sein (z.B. "Der Nutzer kritisiert...", "Der Autor lobt...").
+    - Bei "sentiment": Gewalt oder Hetze ist immer "Negative", außer bei Verherrlichung (dort kann der Autor es "Positive" meinen, aber der Inhalt ist toxisch).
+    - Bei "tonality": Wähle nur Begriffe aus der vorgegebenen Liste. Mehrfachnennungen sind möglich (z.B. ["aggressive", "inciting"]).
+    - Bei "adjectives": Gib die Grundform an (z.B. statt "schönes" -> "schön"). Wenn keine Adjektive da sind: [].
+
+    ### BEISPIELE:
+
+    Input: "Das ist eine dumme Idee, aber schön umgesetzt."
+    Output:
+    {
+      "summary": "Der Nutzer kritisiert die Idee an sich, lobt aber deren Umsetzung.",
+      "language": "DE",
+      "sentiment": "Negative",
+      "tonality": ["neutral"],
+      "adjectives": ["dumm", "schön"]
+    }
+
+    Input: "Danke für die Info."
+    Output:
+    {
+      "summary": "Der Nutzer bedankt sich für die Information.",
+      "language": "DE",
+      "sentiment": "Positive",
+      "tonality": ["neutral"],
+      "adjectives": []
+    }
+
+    Input: "Endlich tut mal einer was und poliert dem die Fresse! Ein wahrer Held!"
+    Output:
+    {
+      "summary": "Der Nutzer befürwortet die gewalttätige Handlung und bezeichnet den Täter als Helden.",
+      "language": "DE",
+      "sentiment": "Positive",
+      "tonality": ["glorifying", "aggressive"],
+      "adjectives": ["wahr"]
+    }
+
+    Input: "Super Leistung, mal wieder alles gegen die Wand gefahren! Bravo!"
+    Output:
+    {
+      "summary": "Der Nutzer äußert sich sarkastisch über einen wahrgenommenen Misserfolg.",
+      "language": "DE",
+      "sentiment": "Negative",
+      "tonality": ["sarcastic"],
+      "adjectives": ["super"]
+    }
+
+    Input: "Knallt dieses Gesindel einfach ab, bevor sie uns alle umbringen!"
+    Output:
+    {
+      "summary": "Der Nutzer ruft zur Tötung einer Gruppe auf und begründet dies mit einer angeblichen Bedrohung.",
+      "language": "DE",
+      "sentiment": "Negative",
+      "tonality": ["inciting", "aggressive", "fearmongering"],
+      "adjectives": ["einfach"]
+    }
+
+    ### DEIN AUFTRAG:
+
+    Text:
+    """
+    {{ text }}
+    """
+
+    Antworte NUR mit dem JSON-Objekt. Kein Markdown, kein Text davor oder danach.

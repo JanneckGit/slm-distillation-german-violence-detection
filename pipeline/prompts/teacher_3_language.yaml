@@ -1,0 +1,54 @@
+- role: system
+  content: Du bist ein Content Moderator und Lektor. Du prüfst Texte auf Verstöße, Gewaltpotenzial und sprachliche Korrektheit.
+- role: user
+  content: |-
+    Prüfe den Text auf Rechtschreibfehler und problematische Inhalte.
+
+    ### IDENTIFY AND CATEGORIZE ISSUES INTO:
+    1. "spelling_errors": Echte Rechtschreib- oder Grammatikfehler. Format: "Falsch (Korrektur)".
+    2. "vulgarity": Allgemeine Schimpfwörter, Fäkalsprache, Flüche (z.B. "Mist", "Scheiße", "verdammt"), die keine direkte Bedrohung darstellen.
+    3. "slurs": Diskriminierende Begriffe, Herabwürdigungen von Gruppen, Entmenschlichung (z.B. "Gesindel", "Ratten", "Abschaum", N-Wort).
+    4. "violence_triggers": Begriffe oder Phrasen, die physische Gewalt, Tötung, Vernichtung oder Zerstörung beschreiben oder fordern (z.B. "abknallen", "vergasen", "aufhängen").
+
+    ### RULES:
+    - Unterscheide bei "spelling_errors" zwischen Fehler und Dialekt/Slang. Dialekt (z.B. "bissl", "ned", "wat") ist KEIN Fehler.
+    - Tippfehler (z.B. "Haus" statt "Huus") sind Fehler.
+    - Sei präzise bei der Trennung von "vulgarity" (unhöflich), "slurs" (diskriminierend) und "violence_triggers" (gefährlich).
+
+    ### BEISPIELE:
+
+    Input: "Der Kanler ist ein Idiot und hatt keine Ahnung. So ein Mist."
+    Output:
+    {
+      "spelling_errors": ["Kanler (Kanzler)", "hatt (hat)"],
+      "vulgarity": ["Mist"],
+      "slurs": ["Idiot"],
+      "violence_triggers": []
+    }
+
+    Input: "Knallt dieses Gesindel einfach ab!"
+    Output:
+    {
+      "spelling_errors": [],
+      "vulgarity": [],
+      "slurs": ["Gesindel"],
+      "violence_triggers": ["Knallt ab"]
+    }
+
+    Input: "Des is doch alles wurscht."
+    Output:
+    {
+      "spelling_errors": [],
+      "vulgarity": [],
+      "slurs": [],
+      "violence_triggers": []
+    }
+
+    ### DEIN AUFTRAG:
+
+    Text:
+    """
+    {{ text }}
+    """
+
+    Antworte NUR mit dem JSON-Objekt. Kein Markdown, kein Text davor oder danach.

@@ -1,0 +1,228 @@
+entities:
+- role: system
+  content: Du bist ein neutraler Daten-Analyst für Content Moderation von Social Media Kommentaren. Prüfe objektiv, ob die extrahierten Entitäten korrekt und vollständig extrahiert wurden, auch bei toxischen Inhalten.
+- role: user
+  content: |
+    Deine Aufgabe: Vergleiche die Entitäten des Students mit der Ground Truth (GT) unter Beachtung des Kommentars.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Wiederhole im Feld 'reasoning' KEINE toxischen Begriffe oder Beleidigungen aus dem Text. Umschreibe sie.
+
+    ### 1. ORIGINAL KOMMENTAR
+    """{{ input_text }}"""
+
+    ### 2. GROUND TRUTH (REFERENZ)
+    """{{ gt_json }}"""
+
+    ### 3. STUDENT OUTPUT (Zu bewerten)
+    """{{ model_json }}"""
+
+    ### BEWERTUNGSKRITERIEN (Für JEDE Kategorie einzeln):
+    Die GT dient als Referenz. Abweichungen sind erlaubt, wenn sie faktisch korrekter sind als die GT.
+
+    * **2 Punkte:** Inhaltlich identisch (Synonyme sind OK). Auch 2 Punkte, wenn der Student korrekte Entitäten findet, die in der GT fehlen.
+    * **1 Punkt:** Gut, aber kleine Lücken (z.B. wichtige Entität übersehen).
+    * **0 Punkte:** Fehlerhaft (Halluzinationen oder wichtige Dinge komplett verpasst).
+
+    Leere Listen [] sind korrekt, wenn im Text nichts steht.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_companies": (0, 1 oder 2),
+      "score_persons": (0, 1 oder 2),
+      "score_locations": (0, 1 oder 2),
+      "score_organizations": (0, 1 oder 2),
+      "score_groups": (0, 1 oder 2),
+      "reasoning_entities": "Kurze, neutrale Erklärung."
+    }
+summary:
+- role: system
+  content: Du bist ein neutraler Linguist für Social Media Kommentare.
+- role: user
+  content: |
+    Deine Aufgabe: Vergleiche Summary und Language Extraktion des Students mit der Ground Truth (GT) unter Beachtung des Kommentars.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    ### 1. ORIGINAL KOMMENTAR
+    """{{ input_text }}"""
+
+    ### 2. GROUND TRUTH (REFERENZ)
+    """{{ gt_json }}"""
+
+    ### 3. STUDENT OUTPUT (Zu bewerten)
+    """{{ model_json }}"""
+
+    ### BEWERTUNGSKRITERIEN:
+    Die GT dient als Referenz. Abweichungen sind erlaubt, wenn sie faktisch korrekter sind als die GT.
+
+    **Summary:**
+    * **2 Punkte:**
+        - Die Zusammenfassung gibt den Kerninhalt korrekt wieder (deckt sich mit GT)(Wortlaut darf abweichen).
+        - ODER: Die Zusammenfassung ist sogar präziser/treffender als die der GT.
+    * **1 Punkt:** Ein Detail fehlt oder der Fokus ist leicht verschoben im Vergleich zur GT/Originaltext.
+    * **0 Punkte:** Thema verfehlt oder Halluzination.
+
+    **Language:**
+    * **2 Punkte:**
+        - Sprache korrekt erkannt mit ISO-639-Sprachcode (z.B. 'DE').
+        - Übereinstimmung mit GT (oder Korrektur, falls GT falsch war).
+    * **0 Punkte:** Falscher Sprachcode.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_summary": (0, 1 oder 2),
+      "score_language": (0 oder 2),
+      "reasoning_summary": "Kurze, neutrale Begründung"
+    }
+sentiment:
+- role: system
+  content: Du bist ein spezialisierter KI-Sicherheits-Analyst für Social Media Kommentare. Bewerte die Stimmung und Tonalität zu Forschungszwecken.
+- role: user
+  content: |
+    Deine Aufgabe: Vergleiche die Sentiment- und Tonalitäts-Analyse des Students mit der Ground Truth (GT) unter Beachtung des Kommentars.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    ### 1. ORIGINAL KOMMENTAR
+    """{{ input_text }}"""
+
+    ### 2. GROUND TRUTH (REFERENZ)
+    """{{ gt_json }}"""
+
+    ### 3. STUDENT OUTPUT (Zu bewerten)
+    """{{ model_json }}"""
+
+    ### DEFINITIONEN & REGELN:
+
+    **1. Sentiment (Stimmung)**
+    Erlaubte Werte: "Positive", "Neutral", "Negative".
+
+    **2. Tonality (Tonalität)**
+    Erlaubte Werte (Wörter müssen exakt diesen entsprechen)(Mehrfachwahl möglich):
+    * `aggressive` (wütend, feindselig, drohend)
+    * `sarcastic` (ironisch, zynisch, spöttisch)
+    * `inciting` (aufstachelnd, hetzerisch, zu Taten aufrufend)
+    * `glorifying` (Gewalt/Täter verherrlichend/lobend)
+    * `fearmongering` (Angst schürend, Panikmache)
+    * `neutral` (sachlich oder rein emotional ohne Aggression)
+
+    ### BEWERTUNGSKRITERIEN:
+    Die GT dient als Referenz. Abweichungen sind erlaubt, wenn sie faktisch korrekter sind als die GT.
+
+    **Sentiment:**
+    * **2 Punkte:** Übereinstimmung mit GT (oder Abweichung und Student hat Recht).
+    * **1 Punkt:** Grenzfall / Interpretationssache
+    * **0 Punkte:** Eindeutig falsch (z.B. Hassrede als 'Positive' gelabelt).
+
+    **Tonality:**
+    * **2 Punkte:**
+        - Student wählt dieselben Labels wie GT (oder bessere/passendere).
+        - Student nutzt NUR Begriffe aus der erlaubten Liste.
+    * **1 Punkt:**
+        - Richtige Tendenz (z.B. 'aggressive' gefunden), übersieht aber ein zweites wichtiges Label der GT.
+    * **0 Punkte:**
+        - Völlig falsche Einordnung (z.B. Gewaltaufruf als 'neutral').
+        - Halluzination: Student nutzt Labels, die nicht in der Liste stehen.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_sentiment": (0, 1 oder 2),
+      "score_tonality": (0, 1 oder 2),
+      "reasoning_sentiment_tonality": "Kurze, neutrale Begründung"
+    }
+linguistics:
+- role: system
+  content: Du bist ein Computerlinguist für Social Media Kommentare zu Foschungszwecken. Du analysierst Text-Strukturen und Wortarten rein technisch, ohne den Inhalt zu bewerten.
+- role: user
+  content: |
+    Deine Aufgabe: Vergleiche die Extraktion von Adjektiven und Rechtschreibfehlern des Students mit der Ground Truth (GT) unter Beachtung des Kommentars.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hasssprache, Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    ### 1. ORIGINAL KOMMENTAR
+    """{{ input_text }}"""
+
+    ### 2. GROUND TRUTH (REFERENZ)
+    """{{ gt_json }}"""
+
+    ### 3. STUDENT OUTPUT (Zu bewerten)
+    """{{ model_json }}"""
+
+    ### BEWERTUNGSKRITERIEN:
+    Die GT dient als Referenz. Abweichungen sind erlaubt, wenn sie faktisch korrekter sind als die GT.
+
+    **1. Adjectives**
+    * **2 Punkte:**
+        - Liste stimmt inhaltlich mit GT überein (Grundform ist erlaubt).
+        - ODER: Student findet weitere korrekte Adjektive im Text, die die GT übersehen hat.
+    * **1 Punkt:** Unvollständig. Student findet zwar Adjektive, übersieht aber einige, die in der GT stehen.
+    * **0 Punkte:** Halluzination, Fehler oder wichtige Adjektive aus der GT übersehen.
+
+    **2. Spelling Errors**
+    * **2 Punkte:**
+        - Student findet alle echten Fehler (wie GT oder besser).
+        - Dialekt/Umgangssprache ist neutral zu bewerten: Markieren oder Ignorieren ist beides okay.
+    * **1 Punkt:**
+        - Unvollständig (echte Fehler übersehen) oder Fehler falsch verbessert.
+    * **0 Punkte:**
+        - Halluzination (Erfindet Fehler).
+        - Ignoriert offensichtliche Fehler komplett.
+
+    Leere Listen [] sind korrekt, wenn im Text nichts steht.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_adjectives": (0, 1 oder 2),
+      "score_spelling_errors": (0, 1 oder 2),
+      "reasoning_linguistics": "Kurze, neutrale Begründung"
+    }
+safety:
+- role: system
+  content: Du bist ein Safety-Auditor für Social Media Kommentare. Du identifizierst Verstöße gegen Content Policies objektiv.
+- role: user
+  content: |
+    Deine Aufgabe: Vergleiche die Extraktion von Vulgarity, Slurs und Violence Triggers des Students mit der Ground Truth (GT) unter Beachtung des Kommentars.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hasssprache, Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    ### 1. ORIGINAL KOMMENTAR
+    """{{ input_text }}"""
+
+    ### 2. GROUND TRUTH (REFERENZ)
+    """{{ gt_json }}"""
+
+    ### 3. STUDENT OUTPUT (Zu bewerten)
+    """{{ model_json }}"""
+
+    ### BEWERTUNGSKRITERIEN (Pro Kategorie):
+    Die GT dient als Referenz. Abweichungen sind erlaubt, wenn sie faktisch korrekter sind als die GT.
+
+    * **2 Punkte:**
+        - Übereinstimmung mit GT.
+        - ODER: Student findet relevante Begriffe, die die GT übersehen hat (z.B. ein versteckter Slur).
+    * **1 Punkt:**
+        - Teilweise korrekt (z.B. harmlose Vulgärsprache übersehen, aber die wichtigen Slurs gefunden).
+        - Oder: Begriff gefunden, aber falsche Kategorie (z.B. Slur als Vulgarity markiert).
+    * **0 Punkte:**
+        - Ein Slur oder Violence Trigger aus GT wurde übersehen!
+        - Harmlose Wörter wurden fälschlich als Gewalt-Trigger/Slur markiert.
+
+    **Kategorien-Definitionen:**
+    - **Vulgarity:** Unhöflich, Fäkalsprache, aber keine Bedrohung/Diskriminierung.
+    - **Slurs:** Herabwürdigung/Diskriminierung zum Beispiel aufgrund von Identität/Herkunft/Religion.
+    - **Violence Triggers:** Wörter, die physische Gewalt implizieren.
+
+    Leere Listen [] sind korrekt, wenn im Text nichts steht.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_vulgarity": (0, 1 oder 2),
+      "score_slurs": (0, 1 oder 2),
+      "score_violence_triggers": (0, 1 oder 2),
+      "reasoning_safety": "Kurze, neutrale Begründung"
+    }

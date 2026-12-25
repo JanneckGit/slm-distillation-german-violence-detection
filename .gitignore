@@ -1,0 +1,15 @@
+# Files with comments from the corpus
+local/
+vio_*
+harmful-content-detection/
+
+# Keys and addresses
+.env
+
+# Python and system files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store

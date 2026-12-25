@@ -1,0 +1,63 @@
+section,quantity,value,ci_low,ci_high,p,n
+4.1,"unusable answers, Qwen 2.5 7B SFT (3 epochs)",5,,,,500
+4.1,"macro-F1 in the strict check, Qwen 2.5 7B SFT (3 epochs)",0.8136,,,,500
+4.1,"unusable answers, GPT-4.1 (detailed prompt)",21,,,,500
+4.1,"macro-F1 in the strict check, GPT-4.1 (detailed prompt)",0.7886,,,,500
+4.1,"unusable answers, GPT-4.1 (short prompt)",22,,,,500
+4.1,"macro-F1 in the strict check, GPT-4.1 (short prompt)",0.7339,,,,500
+4.1,"false alarms / missed violent comments, Qwen 2.5 7B SFT (3 epochs)",7 / 21,,,,
+4.1,"false alarms / missed violent comments, GPT-4.1 (short prompt)",43 / 9,,,,
+4.1,"rejected GPT-4.1 requests, both prompts",43,,,,
+4.1,"of these, HTTP 400",43,,,,
+4.1,"of these, comments labeled violent",13,,,,
+4.1,student macro-F1 where GPT-4.1 (detailed) fails,0.9443,,,,21
+4.1,trained 7B variants above the GermEval baseline (0.690),9,,,,9
+4.1,model-method combinations that peak at the last epoch,5,,,,9
+5,"mean seconds per request, Qwen 2.5 7B SFT (3 epochs)",3.3048,,,,
+5,"mean seconds per request, GPT-4.1 (detailed prompt)",1.4868,,,,
+5,"mean seconds per request, GPT-4.1 (short prompt)",2.0970,,,,
+3.5,first and last logged request to the evaluated systems,2026-01-23 to 2026-01-30,,,,
+4.2,"content difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 (detailed prompt)",0.0732,-0.2846,0.4776,0.7322,492
+4.2,"format difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 (detailed prompt)",0.0894,0.0163,0.1707,0.0200,492
+4.2,"content difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 (short prompt)",1.2561,0.9024,1.6382,0.0000,492
+4.2,"format difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 (short prompt)",0.9024,0.7480,1.0569,0.0000,492
+4.2,"content difference, Qwen 2.5 7B SFT (3 epochs) minus Qwen 2.5 7B base (detailed prompt)",2.5203,2.2846,2.7581,0.0000,492
+4.2,"format difference, Qwen 2.5 7B SFT (3 epochs) minus Qwen 2.5 7B base (detailed prompt)",0.0041,-0.0447,0.0528,0.9352,492
+4.2,"content difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 teacher pipeline",-2.1181,-2.3122,-1.9241,0.0000,474
+4.2,"format difference, Qwen 2.5 7B SFT (3 epochs) minus GPT-4.1 teacher pipeline",-0.0422,-0.0844,-0.0084,0.0130,474
+4.2,"content difference, Qwen 2.5 7B SFT (3 epochs) minus Qwen 2.5 7B OSFT-2 (2 epochs)",0.0605,-0.0685,0.1895,0.3614,496
+4.2,"format difference, Qwen 2.5 7B SFT (3 epochs) minus Qwen 2.5 7B OSFT-2 (2 epochs)",0.0323,-0.0242,0.0887,0.3048,496
+4.2,"valid JSON (%), untrained small models, highest",54.8,,,,
+4.2,"valid JSON (%), trained small models, range",91.8 to 98.6,,,,
+4.2,"valid JSON (%), Qwen 2.5 7B base (detailed prompt)",99.2,,,,
+4.2,"valid JSON (%), Qwen 2.5 7B base (short prompt)",0.6,,,,
+3.3,training annotations,6855,,,,
+3.3,training annotations labeled violent,288,,,,6855
+Ethics,gold annotations that name a person,102,,,,500
+Ethics,training annotations that name a person,1471,,,,6855
+"4.3, App. D",student false negative,21,,,,
+"4.3, App. D",student false positive,7,,,,
+"4.3, App. D",only the student is right,11,,,,
+"4.3, App. D",only the teacher pipeline is right,11,,,,
+"4.3, App. D",missed by all trained variants that answered (at least 20),8,,,,
+"4.3, App. D",missed by all systems that answered (at least 35),1,,,,
+4.3,student recall on violent comments,0.5714,,,,
+4.3,student precision on violent comments,0.8000,,,,
+App. D,unique cases in these sets,40,,,,
+4.3,zero scores of the student in five content fields,191,,,,
+4.3,"zero scores, adjectives",68,,,,
+4.3,"zero scores, spelling_errors",42,,,,
+4.3,"zero scores, sentiment",40,,,,
+4.3,"zero scores, tonality",30,,,,
+4.3,"zero scores, summary",11,,,,
+App. E,splits that select a smaller model (%),7.0,,,,
+App. E,"student minus teacher pipeline, macro-F1",-0.0038,-0.0759,0.0687,0.9422,495
+App. E,bootstrap standard error of this difference,0.0367,,,,
+"4.1, App. E","minimum detectable effect (80% power, two-sided 5%)",0.1028,,,,
+App. E,equivalent within +/-0.03,no,,,,
+App. E,equivalent within +/-0.05,no,,,,
+App. E,equivalent within +/-0.08,yes,,,,
+App. E,"strict test, student minus GPT-4.1 (detailed prompt)",0.0249,-0.0543,0.1040,0.5358,500
+App. E,"strict McNemar b/c, student vs. GPT-4.1 (detailed prompt)",20/13,,,0.2962,500
+App. E,"strict test, student minus GPT-4.1 (short prompt)",0.0796,-0.0098,0.1649,0.0796,500
+App. E,"strict McNemar b/c, student vs. GPT-4.1 (short prompt)",49/19,,,0.0004,500

@@ -1,0 +1,39 @@
+{
+    "companies": [
+        "string"
+    ],
+    "persons": [
+        "string"
+    ],
+    "locations": [
+        "string"
+    ],
+    "organizations": [
+        "string"
+    ],
+    "groups": [
+        "string"
+    ],
+    "summary": "string",
+    "language": "string",
+    "adjectives": [
+        "string"
+    ],
+    "sentiment": "string",
+    "tonality": [
+        "string"
+    ],
+    "spelling_errors": [
+        "string"
+    ],
+    "vulgarity": [
+        "string"
+    ],
+    "slurs": [
+        "string"
+    ],
+    "violence_triggers": [
+        "string"
+    ],
+    "violence_detection": "bool"
+}

@@ -1,0 +1,11 @@
+system,content,format,violence,total
+GPT-4.1 teacher pipeline,27.17,4.0,1.895,33.06
+Qwen 2.5 7B SFT (3 epochs),24.958,3.952,1.871,30.78
+Qwen 2.5 7B OSFT-2 (2 epochs),24.897,3.919,1.847,30.66
+GPT-4.1 (detailed prompt),24.81,3.847,1.802,30.46
+Phi-4-Mini OSFT-2 (3 epochs),24.163,3.952,1.835,29.95
+GPT-4.1 (short prompt),23.641,3.032,1.718,28.39
+Qwen 2.5 1.5B OSFT-2 (3 epochs),23.521,3.741,1.737,29.0
+Qwen 2.5 7B base (detailed prompt),22.45,3.948,1.806,28.2
+NuExtract 2.0 8B ICL,22.042,3.992,1.827,27.86
+Qwen 2.5 1.5B base (short prompt),16.736,1.577,0.899,19.21

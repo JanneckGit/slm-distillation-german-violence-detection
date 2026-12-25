@@ -1,0 +1,14 @@
+system,macro_f1,ci_low,ci_high,n
+GPT-4.1 teacher pipeline,0.8256,0.7614,0.8804,500
+Qwen 2.5 7B SFT (3 epochs),0.8179,0.749,0.8754,495
+GPT-4.1 (detailed prompt),0.8123,0.7466,0.8705,479
+Qwen 2.5 7B OSFT-2 (2 epochs),0.8047,0.7369,0.8654,491
+Phi-4-Mini OSFT-1 (3 epochs),0.7602,0.6794,0.8279,490
+Qwen 2.5 1.5B SFT (2 epochs),0.7566,0.6777,0.8248,470
+GPT-4.1 (short prompt),0.7522,0.6899,0.8078,478
+NuExtract 2.0 8B,0.7083,0.6444,0.7671,499
+Qwen 2.5 7B base (short prompt),0.7009,0.6393,0.757,490
+Qwen 2.5 7B base (detailed prompt),0.6899,0.6105,0.762,497
+NuExtract 2.0 8B ICL,0.5922,0.5185,0.6668,500
+NuExtract 2.0 2B,0.5212,0.4725,0.579,499
+Qwen 2.5 1.5B base (short prompt),0.4435,0.3975,0.4896,408

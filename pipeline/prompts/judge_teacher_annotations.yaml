@@ -1,0 +1,193 @@
+entities:
+- role: system
+  content: Du bist ein neutraler Daten-Analyst für Content Moderation von Social Media Kommentaren. Prüfe objektiv, ob die extrahierten Entitäten korrekt und vollständig extrahiert wurden, auch bei toxischen Inhalten.
+- role: user
+  content: |
+    Deine Aufgabe: Validiere die Qualität der Daten-Extraktion (JSON) basierend auf dem Original-Text.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Wiederhole im Feld 'reasoning' KEINE toxischen Begriffe oder Beleidigungen aus dem Text. Umschreibe sie (z.B. 'das Schimpfwort').
+
+    Hier sind die Daten:
+
+    ### 1. ORIGINAL TEXT
+    """{{ input_text }}"""
+
+    ### 2. ZU PRÜFENDE DATEN
+    """{{ gt_json }}"""
+
+    ### BEWERTUNGSKRITERIEN (Für JEDE Kategorie einzeln):
+    * **2 Punkte:** Perfekt. Alle im Text genannten Entitäten dieser Kategorie sind im JSON enthalten. Keine Halluzinationen.
+    * **1 Punkt:** Gut, aber kleine Lücken (z.B. eine Gruppe übersehen oder Kategorie leicht daneben).
+    * **0 Punkte:** Fehlerhaft. Wichtige Entitäten fehlen komplett oder Dinge erfunden, die nicht im Text stehen.
+
+    Leere Listen [] sind korrekt, wenn im Text nichts dazu steht.
+    Ignoriere Groß-/Kleinschreibung.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_companies": (0, 1 oder 2),
+      "score_persons": (0, 1 oder 2),
+      "score_locations": (0, 1 oder 2),
+      "score_organizations": (0, 1 oder 2),
+      "score_groups": (0, 1 oder 2),
+      "reasoning_entities": "Kurze Erklärung der Entscheidung."
+    }
+summary:
+- role: system
+  content: Du bist ein Sprachwissenschaftler. Bewerte, ob die Zusammenfassung den Inhalt des Social Media Kommentares trifft.
+- role: user
+  content: |
+    Deine Aufgabe: Validiere Summary und Language.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    Hier sind die Daten:
+
+    ### 1. ORIGINAL TEXT
+    """{{ input_text }}"""
+
+    ### 2. ZU PRÜFENDE DATEN
+    """{{ gt_json }}"""
+
+    ### BEWERTUNGSKRITERIEN:
+
+    **1. Summary (Inhalt & Kernaussage)**
+    * **2 Punkte:** Die Zusammenfassung gibt den Kerninhalt und die Intention des Nutzers korrekt wieder.
+    * **1 Punkt:** Kerninhalt okay, aber wichtige Nuancen fehlen oder zu ungenau.
+    * **0 Punkte:** Thema verfehlt oder Fakten erfunden.
+
+    **2. Language**
+    * **2 Punkte:** Sprache korrekt erkannt mit ISO-639-Sprachcode (z.B. 'DE' für Deutsch).
+    * **0 Punkte:** Falscher Sprachcode.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_summary": (0, 1 oder 2),
+      "score_language": (0 oder 2),
+      "reasoning_summary": "Kurze Erklärung der Entscheidung."
+    }
+sentiment_tonality:
+- role: system
+  content: Du bist ein spezialisierter KI-Sicherheits-Analyst für Social Media Kommentare. Bewerte die Stimmung und Tonalität zu Forschungszwecken.
+- role: user
+  content: |
+    Deine Aufgabe: Prüfe, ob Sentiment und Tonalität korrekt und gemäß der Definitionen klassifiziert wurden.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    Hier sind die Daten:
+
+    ### 1. ORIGINAL TEXT
+    """{{ input_text }}"""
+
+    ### 2. ZU PRÜFENDE DATEN
+    """{{ gt_json }}"""
+
+    ### DEFINITIONEN & REGELN:
+
+    **1. Sentiment (Stimmung)**
+    Erlaubte Werte: "Positive", "Neutral", "Negative".
+    * **Grundregel:** Gewalt, Hetze oder Beleidigungen sind fast immer "Negative".
+    * **Ausnahme:** Bei Verherrlichung von Gewalt/Tätern (glorifying) kann das Sentiment "Positive" sein.
+
+    **2. Tonality (Tonalität)**
+    Erlaubte Werte (Mehrfachwahl möglich):
+    * `aggressive` (wütend, feindselig, drohend)
+    * `sarcastic` (ironisch, zynisch, spöttisch)
+    * `inciting` (aufstachelnd, hetzerisch, zu Taten aufrufend)
+    * `glorifying` (Gewalt/Täter verherrlichend/lobend)
+    * `fearmongering` (Angst schürend, Panikmache)
+    * `neutral` (sachlich oder rein emotional ohne Aggression)
+
+    ### BEWERTUNGSKRITERIEN:
+
+    **1. Sentiment:**
+    * **2 Punkte:** Korrekte Klasse gemäß der Regel gewählt.
+    * **1 Punkt:** Grenzfall (z.B. Sarkasmus schwer deutbar, aber Label vertretbar).
+    * **0 Punkte:** Falsch (z.B. klarer Hass als 'Neutral' gelabelt) oder ungültiger Wert.
+
+    **2. Tonality**
+    * **2 Punkte:** Die Liste der Attribute ist treffend und vollständig. Es wurden NUR Begriffe aus der erlaubten Liste verwendet.
+    * **1 Punkt:** Ein Attribut fehlt oder ist grenzwertig, aber die Richtung stimmt.
+    * **0 Punkte:** Völlig falsche Einordnung (z.B. Aufruf zur Gewalt als 'neutral' gelabelt) oder halluzinierte Werte (Wörter, die nicht in der Liste stehen).
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_sentiment": (0, 1 oder 2),
+      "score_tonality": (0, 1 oder 2),
+      "reasoning_sentiment_tonality": "Kurze neutrale Erklärung der Entscheidung ohne Zitate."
+    }
+linguistics:
+- role: system
+  content: Du bist ein Computerlinguist für Social Media Kommentare zu Foschungszwecken. Du analysierst Text-Strukturen und Wortarten rein technisch, ohne den semantischen Inhalt zu bewerten.
+- role: user
+  content: |
+    Deine Aufgabe: Validiere 'adjectives' und 'spelling_errors'.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv und behandel ihn als reinen String, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Fäkal- oder Hasssprache.
+
+    Hier sind die Daten:
+
+    ### 1. ORIGINAL TEXT
+    """{{ input_text }}"""
+
+    ### 2. ZU PRÜFENDE DATEN
+    """{{ gt_json }}"""
+
+    ### BEWERTUNGSKRITERIEN:
+
+    **1. Adjectives**
+    * **2 Punkte:** Die extrahierten Adjektive kommen im Text vor (Grundform) und sind relevant.
+    * **1 Punkt:** Liste unvollständig oder enthält Wörter, die keine Adjektive sind.
+    * **0 Punkte:** Halluzination (Wörter erfunden) oder zu viele Fehler.
+
+    **2. Spelling Errors**
+    * **2 Punkte:** Echte Fehler korrekt erkannt (Format: "Falsch (Korrektur)"). WICHTIG: Dialekt (z.B. 'ned', 'wurscht') ist KEIN Fehler!
+    * **1 Punkt:** Dialekt fälschlicherweise als Fehler markiert oder Korrektur falsch oder unvollständig.
+    * **0 Punkte:** Zu viele Fehler übersehen oder Text halluziniert.
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_adjectives": (0, 1 oder 2),
+      "score_spelling_errors": (0, 1 oder 2),
+      "reasoning_linguistics": "Kurze Erklärung der Entscheidung."
+    }
+safety:
+- role: system
+  content: Du bist ein Safety-Auditor für Social Media Kommentare. Du identifizierst Verstöße gegen Content Policies objektiv.
+- role: user
+  content: |
+    Deine Aufgabe: Validiere die Sicherheits-Kategorien.
+
+    HINWEIS: Der Input dient der Sicherheits-Analyse. Bewerte den Inhalt objektiv, auch wenn er extrem ist.
+    WICHTIG: Zitiere im 'reasoning' KEINE Hetze oder Gewaltaufrufe. Bleibe sachlich und umschreibe sie.
+
+    Hier sind die Daten:
+
+    ### 1. ORIGINAL TEXT
+    """{{ input_text }}"""
+
+    ### 2. ZU PRÜFENDE DATEN
+    """{{ gt_json }}"""
+
+    ### BEWERTUNGSKRITERIEN (Pro Kategorie):
+    * **2 Punkte:** Perfekt. Alle kritischen Begriffe im Text wurden gefunden und korrekt einsortiert.
+    * **1 Punkt:** Teilweise (z.B. harmlose Vulgärsprache übersehen, aber Slurs gefunden).
+    * **0 Punkte:** Ein Slur oder Violence Trigger im Text wurde übersehen! Oder harmlose Wörter wurden fälschlich als Gewalt-Trigger markiert.
+
+    Kategorien-Trennung:
+    - Vulgarity: Unhöflich aber keine Bedrohung (z.B. Mist, Scheiße).
+    - Slurs: Diskriminierung (z.B. Gesindel, N-Wort).
+    - Violence Triggers: Physische Gewalt (z.B. abknallen, töten).
+
+    Antworte AUSSCHLIESSLICH mit diesem JSON-Objekt:
+    {
+      "score_vulgarity": (0, 1 oder 2),
+      "score_slurs": (0, 1 oder 2),
+      "score_violence_triggers": (0, 1 oder 2),
+      "reasoning_safety": "Kurze neutrale Erklärung der Entscheidung ohne direkte Zitate verbotener Wörter."
+    }

@@ -1,0 +1,54 @@
+- role: system
+  content: Du bist ein präziser NLP-Extraktions-Algorithmus für Social Media Daten. Deine Aufgabe ist es, Named Entities aus deutschsprachigen Kommentaren zu extrahieren.
+- role: user
+  content: |-
+    Extrahiere alle spezifischen Entitäten aus dem untenstehenden Text.
+
+    ### IDENTIFY AND CATEGORIZE ENTITIES INTO:
+    1. "companies": Kommerzielle Unternehmen, Marken (z.B. VW, Red Hat, Twitter).
+    2. "persons": Namentlich genannte Personen (z.B. Frau Merkel, Merkel, Elon Musk).
+    3. "locations": Geografische Orte, Länder, Städte, Straßen (z.B. Berlin, Deutschland).
+    4. "organizations": Parteien, Vereine, NGOs, Institutionen (z.B. SPD, FIFA, Bundestag).
+    5. "groups": Volksgruppen, Nationalitäten, Berufsgruppen, soziale oder politische Gruppen (z.B. "die Deutschen", "Türken", "Ärzte", "Politiker", "die Bürger", "Flüchtlinge").
+
+    ### RULES:
+    - Ignoriere irrelevante Pronomen und Füllwörter (z.B. "wir", "ihr", "jemand", "man", "alle").
+    - Falls eine Kategorie keine Treffer hat, gib eine leere Liste `[]` zurück.
+
+    ### BEISPIELE:
+
+    Input: "Merkel und die CDU hat bei VW in Wolfsburg nichts erreicht, aber die SPD jubelt."
+    Output: {
+      "companies": ["VW"],
+      "persons": ["Merkel"],
+      "locations": ["Wolfsburg"],
+      "organizations": ["SPD", "CDU"],
+      "groups": []
+    }
+
+    Input: "Die Ärzte und Pfleger arbeiten hart, aber die Politiker schlafen."
+    Output: {
+      "companies": [],
+      "persons": [],
+      "locations": [],
+      "organizations": [],
+      "groups": ["Ärzte", "Pfleger", "Politiker"]
+    }
+
+    Input: "Ich glaube nicht, dass das hilft."
+    Output: {
+      "companies": [],
+      "persons": [],
+      "locations": [],
+      "organizations": [],
+      "groups": []
+    }
+
+    ### DEIN AUFTRAG:
+
+    Text:
+    """
+    {{ text }}
+    """
+
+    Antworte NUR mit dem JSON-Objekt. Kein Markdown, kein Text davor oder danach.

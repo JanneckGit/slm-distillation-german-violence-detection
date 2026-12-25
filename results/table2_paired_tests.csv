@@ -1,0 +1,7 @@
+first,second,n,delta_macro_f1,ci_low,ci_high,p_bootstrap,b,c,p_mcnemar
+Qwen 2.5 7B SFT (3 epochs),Qwen 2.5 7B base (detailed prompt),492,0.1206,0.0523,0.1925,0.0002,20,6,0.0094
+Qwen 2.5 7B SFT (3 epochs),GPT-4.1 (short prompt),473,0.0377,-0.0542,0.1251,0.4184,41,17,0.0022
+Qwen 2.5 7B SFT (3 epochs),GPT-4.1 (detailed prompt),474,-0.0137,-0.0894,0.0625,0.7052,14,11,0.69
+Qwen 2.5 7B SFT (3 epochs),GPT-4.1 teacher pipeline,495,-0.0038,-0.0759,0.0687,0.9422,11,11,1.0
+Qwen 2.5 7B SFT (3 epochs),Qwen 2.5 7B OSFT-2 (2 epochs),487,0.0048,-0.05,0.0587,0.8644,9,7,0.8036
+Phi-4-Mini OSFT-1 (3 epochs),Phi-4-Mini SFT (2 epochs),481,0.0044,-0.058,0.0687,0.9166,8,7,1.0
